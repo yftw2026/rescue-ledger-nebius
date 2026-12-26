@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>RescueLedger Demo</title>
+<style>body{font-family:system-ui;margin:2rem;background:#0b1020;color:#e8ecf8} .card{background:#151c33;border-radius:12px;padding:1rem;margin:1rem 0} .sev{color:#ffb020;font-weight:700} button{background:#c8f169;border:0;padding:.6rem 1rem;border-radius:8px;font-weight:700}</style>
+<h1>RescueLedger 證據鏈災情分診</h1><p>原型：上傳照片 → Nemotron 3.5 VL 判讀 → Tavily 官方查證 → 人類核准 → Composio 寫入。Nebius preemptible GPU 批次推論，checkpoint 續跑。</p>
+<input type="file" accept="image/*" multiple id="f"> <button onclick="run()">開始分診（示範資料）</button>
+<div id="out"></div>
+<script>
+const sample=[{loc:'範例路口 A',type:'淹水',sev:2,conf:.91,src:'官方警報查證：待 Tavily 接入'},{loc:'範例路段 B',type:'路樹倒塌',sev:3,conf:.88,src:'官方道路資訊查證：待 Tavily 接入'}];
+function run(){document.getElementById('out').innerHTML=sample.map(x=>`<div class=card><b>${x.loc}</b> · ${x.type} · <span class=sev>損壞等級 ${x.sev}/3</span> · 信心 ${x.conf}<br>${x.src}<br><label><input type=checkbox> 人類核准後寫入 Sheets/GitHub（Composio）</label></div>`).join('')+'<p>成本護欄：僅用 Builder promo 額度，不綁卡；每報告成本與延遲將在此顯示。</p>'}
+</script></html>
